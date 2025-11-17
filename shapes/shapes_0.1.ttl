@@ -1,0 +1,470 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shacl-play.sparna.fr/shapes/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix lv: <http://purl.org/lobid/lv#>
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix dowarc: <https://github.com/DOWARC/dowarc#> .
+@prefix rdau: <http://rdaregistry.info/Elements/u/> .
+
+<https://data.sparna.fr/sparna#> a owl:Ontology;
+  dcterms:description "Description of the Document"@en;
+  dcterms:modified "2022-06-02T00:00:00.000Z"^^xsd:dateTime;
+  rdfs:comment "This is an abstract in English"@en;
+  rdfs:label "Shapes of Web Archiving"@en;
+  owl:versionInfo "0.1".
+
+shapes:Website          # Website 
+        rdf:type        sh:NodeShape ; 
+        rdfs:label      "Website"@en ;
+        sh:property [
+                sh:hasValue  lv:ArchivedWebPage ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "type"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:type ;
+        ] ;
+        sh:property [
+                sh:class     bibo:Collection;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "isPartOf"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:isPartOf ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "medium"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:medium ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "relation"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:relation ;
+        ] ;
+        sh:property [
+                sh:class     schema:WebPage ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "primaryTopic"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      foaf:primaryTopic ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "subject"@en ;
+                sh:nodeKind  sh:IRIOrLiteral ;
+                sh:path      dc:subject ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:string ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "identifier"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dc:identifier ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "P60048"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60048 ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "title"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dc:title ;
+        ] ;
+        sh:targetClass  bibo:Website.
+
+shapes:WebPage          
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "WebPage"@en ;
+        sh:targetClass  schema:WebPage .
+
+shapes:ArchivedWebPage  # Zeitschnitt
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "ArchivedWebPage"@en ;
+        sh:property [
+                sh:datatype  xsd:string ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "issued"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dcterms:issued ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:dateTime ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "date"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dc:date ;
+        ] ;
+        sh:property [
+                sh:class     schema:WebPage ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "source"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:source ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "type"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:type ;
+        ] ;
+        sh:property [
+                sh:class     schema:WebPage ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "webPageArchived"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      lv:webPageArchived ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "relation"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:relation ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:string ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "issue"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      bibo:issue;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60050"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60050 ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "sameAs"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      owl:sameAs ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "identifier"@en ;
+                sh:nodeKind  sh:IRIOrLiteral ;
+                sh:path      dc:identifier ;
+        ] ;
+        sh:property [
+                sh:class     schema:WebPage ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "primaryTopic"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      foaf:primaryTopic ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "format"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:format ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60049"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60049 ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:dateTime ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "created"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dcterms:created ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60048"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60048 ;
+        ] ;
+        sh:property [
+                sh:class     bibo:Website;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "isPartOf"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:isPartOf ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "medium"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:medium ;
+        ] ;
+        sh:targetClass  lv:ArchivedWebPage .
+
+shapes:Collection           # Kollektion
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "Collection"@en ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60049"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60049 ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "sameAs"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      owl:sameAs ;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "identifier"@en ;
+                sh:nodeKind  sh:IRIOrLiteral ;
+                sh:path      dc:identifier ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60048"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60048 ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:string ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "issue"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      bibo:issue;
+        ] ;
+        sh:property [
+                sh:minCount  1 ;
+                sh:name      "medium"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dcterms:medium ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "subject"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:subject ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "P60050"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      rdau:P60050 ;
+        ] ;
+        sh:property [
+                sh:datatype  xsd:string ;
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "title"@en ;
+                sh:nodeKind  sh:Literal ;
+                sh:path      dc:title ;
+        ] ;
+        sh:property [
+                sh:maxCount  1 ;
+                sh:minCount  1 ;
+                sh:name      "type"@en ;
+                sh:nodeKind  sh:IRI ;
+                sh:path      dc:type ;
+        ] ;
+        sh:targetClass  bibo:Collection.
+
+shapes:WARCrecord  
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "WARCrecord"@en ;
+        sh:property     shapes:WARCrecord_WARC-Concurrent-To , shapes:WARCrecord_WARC-Type , shapes:WARCrecord_WARC-Warcinfo-ID , shapes:WARCrecord_relation , shapes:WARCrecord_format , shapes:WARCrecord_WARC-Date , shapes:WARCrecord_WARC-Target-URI , shapes:WARCrecord_WARC-Filename , shapes:WARCrecord_WARC-Record-ID , shapes:WARCrecord_type , shapes:WARCrecord_source , shapes:WARCrecord_extent , shapes:WARCrecord_date , shapes:WARCrecord_identifier ;
+        sh:targetClass  dowarc:WARCrecord .
+
+shapes:WARCfile  
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "WARCfile"@en ;
+        sh:property     shapes:WARCfile_relation , shapes:WARCfile_identifier , shapes:WARCfile_format , shapes:WARCfile_date , shapes:WARCfile_creator , shapes:WARCfile_type ;
+        sh:targetClass  dowarc:WARCfile .
+
+shapes:WARCrecord_relation
+        sh:minCount  1 ;
+        sh:name      "relation"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:relation .
+
+shapes:WARCfile_format
+        sh:datatype  xsd:string ;
+        sh:hasValue  "application/warc" ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "format"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:format .
+
+shapes:WARCrecord_WARC-Date
+        sh:datatype  xsd:dateTime ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "WARC-Date"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dowarc:WARC-Date .
+
+shapes:WARCrecord_WARC-Warcinfo-ID
+        sh:class     dowarc:WARCrecord ;
+        sh:maxCount  1 ;
+        sh:name      "WARC-Warcinfo-ID"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dowarc:WARC-Warcinfo-ID .
+
+shapes:WARCrecord_WARC-Record-ID
+        sh:class     dowarc:WARCrecord ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "WARC-Record-ID"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dowarc:WARC-Record-ID .
+
+shapes:WARCrecord_format_2
+        sh:datatype  xsd:string ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "format"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dcterms:format .
+
+shapes:WARCfile_date  
+        sh:datatype  xsd:dateTime ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "date"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:date .
+
+shapes:WARCrecord_date
+        sh:datatype  xsd:dateTime ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "date"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:date .
+
+shapes:WARCrecord_WARC-Filename
+        sh:datatype  xsd:string ;
+        sh:maxCount  1 ;
+        sh:name      "WARC-Filename"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dowarc:WARC-Filename .
+
+shapes:WARCfile_identifier
+        sh:datatype  xsd:string ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "identifier"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:identifier .
+
+shapes:WARCrecord_identifier
+        sh:class     dowarc:WARCrecord ;
+        sh:minCount  1 ;
+        sh:name      "identifier"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:identifier .
+
+shapes:WARCrecord_WARC-Type
+        sh:datatype  xsd:string ;
+        sh:in        ( "response" "request" "warcinfo" ) ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "WARC-Type"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dowarc:WARC-Type .
+
+shapes:WARCrecord_WARC-Concurrent-To
+        sh:class     dowarc:WARCrecord ;
+        sh:maxCount  1 ;
+        sh:name      "WARC-Concurrent-To"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dowarc:WARC-Concurrent-To .
+
+shapes:WARCrecord_WARC-Target-URI
+        sh:class     schema:WebPage ;
+        sh:maxCount  1 ;
+        sh:name      "WARC-Target-URI"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dowarc:WARC-Target-URI .
+
+shapes:WARCrecord_extent
+        sh:datatype  xsd:string ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "extent"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dcterms:extent .
+
+shapes:WARCfile_type  
+        sh:hasValue  dowarc:WARCfile ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "type"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:type .
+
+shapes:WARCrecord_type
+        sh:hasValue  dowarc:WARCrecord ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "type"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:type .
+
+shapes:WARCrecord_format
+        sh:datatype  xsd:string ;
+        sh:minCount  1 ;
+        sh:name      "format"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:format .
+
+shapes:WARCfile_relation
+        sh:class     dowarc:WARCrecord ;
+        sh:minCount  1 ;
+        sh:name      "relation"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:relation .
+
+shapes:WARCrecord_source
+        sh:class     schema:WebPage ;
+        sh:maxCount  1 ;
+        sh:name      "source"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      dc:source .
+
+shapes:WARCfile_creator
+        sh:datatype  xsd:string ;
+        sh:hasValue  "Crawler" ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "creator"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      dc:creator .
